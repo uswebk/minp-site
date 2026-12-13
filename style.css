@@ -1,0 +1,37 @@
+:root {
+  --ground: #f2f2ef; --ink: #121212; --muted: #5a5a5a; --surface: #fff; --line: #cfcfc9; --accent: #c6f432;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ground: #141414; --ink: #f2f2ef; --muted: #a3a3a3; --surface: #222; --line: #3a3a3a; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  line-height: 1.8; -webkit-text-size-adjust: 100%;
+}
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 32px; }
+header a.logo img { height: 36px; display: block; }
+.logo-dark { display: none !important; }
+@media (prefers-color-scheme: dark) { .logo-light { display: none !important; } .logo-dark { display: block !important; } }
+nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+nav a { color: var(--muted); font-size: 14px; text-decoration: none; }
+nav a:hover, nav a[aria-current] { color: var(--ink); text-decoration: underline; }
+h1 { font-size: 28px; line-height: 1.4; margin: 0 0 8px; }
+h2 { font-size: 18px; margin: 40px 0 8px; }
+p, li { font-size: 15px; }
+.meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+a { color: var(--ink); }
+.card { background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; padding: 20px; margin: 24px 0; }
+.button {
+  display: inline-block; background: var(--accent); color: #121212; font-weight: 700; text-decoration: none;
+  border: 2px solid #121212; border-radius: 999px; padding: 12px 28px;
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--surface); }
+th:first-child, td:first-child { white-space: nowrap; }
+.table { overflow-x: auto; }
+footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
