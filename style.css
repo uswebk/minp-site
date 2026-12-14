@@ -1,9 +1,10 @@
 :root {
   --ground: #f2f2ef; --ink: #121212; --muted: #5a5a5a; --surface: #fff; --line: #cfcfc9; --accent: #c6f432;
+  --tint-a: #eefbc4; --tint-b: #e6e6e1;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --ground: #141414; --ink: #f2f2ef; --muted: #a3a3a3; --surface: #222; --line: #3a3a3a; }
+  :root { --ground: #141414; --ink: #f2f2ef; --muted: #a3a3a3; --surface: #222; --line: #3a3a3a; --tint-a: #2a3312; --tint-b: #222; }
 }
 * { box-sizing: border-box; }
 body {
@@ -49,9 +50,37 @@ main:has(.hero) { max-width: 960px; }
 .phone { position: relative; border: 3px solid #121212; border-radius: 40px; overflow: hidden; box-shadow: 8px 8px 0 #121212; background: #fff; }
 .phone img { width: 100%; height: auto; display: block; }
 @media (prefers-color-scheme: dark) { .phone { border-color: var(--ink); box-shadow: 8px 8px 0 var(--ink); } }
-.rules { display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 560px) { .rules { grid-template-columns: 1fr 1fr; } }
-.rules .card { margin: 0; padding: 16px 18px; }
-.rules .card strong { font-size: 16px; }
-.rules .card p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
-.note { color: var(--muted); font-size: 14px; margin-top: 24px; }
+.note { color: var(--muted); font-size: 14px; margin-top: 40px; }
+.mark { background: linear-gradient(transparent 64%, var(--accent) 64%, var(--accent) 92%, transparent 92%); }
+@media (prefers-color-scheme: dark) { .mark { background: linear-gradient(transparent 64%, #5c7313 64%, #5c7313 92%, transparent 92%); } }
+.examples { text-align: center; margin: 8px 0 56px; }
+.examples h2 { font-size: 24px; margin: 0 0 6px; }
+.examples p { color: var(--muted); margin: 0 0 20px; }
+.chips { list-style: none; padding: 0; margin: 0 auto; max-width: 640px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.chips li { padding: 6px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 700; }
+.flow-title { text-align: center; font-size: 24px; margin: 0 0 24px; }
+/* 帯は画面の端から端まで塗り、中身だけ本文の幅にそろえる。 */
+body { overflow-x: clip; }
+.flow { list-style: none; padding: 0; margin: 0; }
+.step { margin-inline: calc(50% - 50vw); background: var(--tint-a); }
+.step:nth-child(even) { background: var(--tint-b); }
+.step-inner { max-width: 920px; margin: 0 auto; padding: 48px 20px; display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+@media (min-width: 680px) {
+  .step-inner { grid-template-columns: 300px 1fr; gap: 64px; padding: 72px 20px; }
+  .step:nth-child(even) .step-inner { grid-template-columns: 1fr 300px; }
+  .step:nth-child(even) .shot { order: 2; }
+}
+.shot { width: min(300px, 100%); height: auto; display: block; margin: 0 auto; border: 2px solid #121212; border-radius: 16px; box-shadow: 4px 4px 0 #121212; }
+@media (prefers-color-scheme: dark) { .shot { border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); } }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--muted); }
+.eyebrow span { letter-spacing: 0; padding: 1px 10px; border: 2px solid #121212; border-radius: 999px; background: var(--accent); color: #121212; }
+.step-text h3 { font-size: 26px; line-height: 1.4; margin: 10px 0 0; }
+@media (min-width: 680px) { .step-text h3 { font-size: 32px; } }
+.step-text > p { margin: 12px 0 0; color: var(--muted); font-size: 16px; line-height: 1.9; }
+.bubble { position: relative; display: flex; gap: 12px; align-items: flex-start; margin-top: 22px; padding: 14px 16px;
+  background: var(--surface); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 3px 3px 0 var(--ink); }
+.bubble::before { content: ""; position: absolute; top: -9px; left: 26px; width: 14px; height: 14px; background: var(--surface);
+  border-left: 2px solid var(--ink); border-top: 2px solid var(--ink); transform: rotate(45deg); }
+.bubble-icon { flex: none; width: 34px; height: 34px; padding: 7px; border: 2px solid #121212; border-radius: 10px; background: var(--accent); color: #121212; }
+.step-text .bubble p { margin: 0; font-size: 14px; line-height: 1.7; }
+.bubble strong { display: block; font-size: 15px; color: var(--ink); }
