@@ -99,3 +99,5 @@ body { overflow-x: clip; }
 .feature-shot .share-card { border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
 .feature h3 { font-size: 18px; margin: 16px 0 0; }
 .feature p { margin: 6px 0 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+.faq h3 { font-size: 15px; margin: 15px 0 0; }
+.faq p { margin: 0 0 15px; }
